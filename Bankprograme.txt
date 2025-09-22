@@ -1,0 +1,73 @@
+#include <iostream>
+#include <string> // For std::string
+
+using namespace std;
+
+class Bank {
+public:
+    int cacbal; 
+    int sacbal; 
+    string uname;
+    int actype;
+    static int Bbal;
+    
+    void setdata() {
+        cout << "1. Current Account" << endl;
+        cout << "2. saving Account" << endl;
+        cout << "Enter your choice (1 or 2): ";
+        cin >> actype;
+        cout << "Enter User Name: ";
+        cin >> uname;
+        cout << "Enter Your Current Account Balance: ";
+        cin >> cacbal;
+        cout << "Enter Your Savings Account Balance: ";
+        cin >> sacbal;
+    }
+
+    void withdrawData(int wamount) {
+        switch (actype) {
+            case 1: 
+                cout << "Enter amount to withdraw from current Account: ";
+                if (wamount > cacbal) {
+                    cout << "Insufficient funds in current Account." << endl;
+                } else {
+                    cacbal -= wamount;
+                    cout << "Withdrawal successful!" << endl;
+                    Bbal=cacbal+sacbal;
+                    cout << "Remaining current Account Balance: $" << cacbal << endl;
+                }
+                break;
+
+            case 2: 
+                cout << "Enter amount to withdraw from Savings Account: ";
+                if (wamount > sacbal) {
+                    cout << "Insufficient funds in Savings Account." << endl;
+                } else {
+                    sacbal -= wamount;
+                    cout << "Withdrawal successful!" << endl;
+                     Bbal=cacbal+sacbal;
+                    cout << "Remaining Savings Account Balance: $" << sacbal << endl;
+                }
+                break;
+
+            default:
+                cout << "Invalid account type selected." << endl;
+                break;
+        }
+    }
+};
+
+int Bank::Bbal = 10000;
+int main() {
+    Bank bank; 
+    int withdrawAmount;
+
+    bank.setdata(); 
+    cout << "Enter withdrawal amount: $";
+    cin >> withdrawAmount;
+
+    bank.withdrawData(withdrawAmount); 
+     cout<<"bank balance is:="<<Bank::Bbal;
+
+    return 0;
+}
